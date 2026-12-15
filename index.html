@@ -63,7 +63,7 @@
   body{
     margin:0; background:var(--bg); color:var(--ink);
     font-family:"Hind",system-ui,sans-serif; font-size:17px; line-height:1.65;
-    padding-bottom:calc(64px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    padding-bottom:calc(54px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
   }
   @media (min-width:760px){ body{padding-bottom:0} }
   h1,h2,h3{font-family:"Baloo 2","Hind",sans-serif; line-height:1.25; margin:0}
@@ -102,7 +102,7 @@
   .call-btn{
     margin-left:auto; display:inline-flex; align-items:center; gap:8px;
     background:var(--maroon); color:#fff; text-decoration:none; font-weight:700;
-    padding:9px 13px; border-radius:999px; min-height:44px; font-size:14.5px; white-space:nowrap; flex:none;
+    padding:8px 12px; border-radius:999px; min-height:40px; font-size:14px; white-space:nowrap; flex:none;
   }
   @media (min-width:560px){ .call-btn{padding:10px 16px; font-size:15.5px} }
   @media (min-width:860px){ nav.main{display:flex} .call-btn{margin-left:8px} }
@@ -128,8 +128,8 @@
   .hero-ctas{display:flex; flex-wrap:wrap; gap:12px; margin-top:24px}
   .btn{
     display:inline-flex; align-items:center; justify-content:center; gap:9px;
-    text-decoration:none; font-weight:700; font-size:17px;
-    padding:13px 24px; border-radius:999px; min-height:52px;
+    text-decoration:none; font-weight:700; font-size:15.5px;
+    padding:10px 20px; border-radius:999px; min-height:44px;
   }
   .btn svg{width:20px;height:20px;flex:none}
   .btn-call{background:#fff; color:var(--green-deep)}
@@ -286,15 +286,15 @@
   /* ---------- sticky mobile CTA ---------- */
   .sticky-cta{
     position:fixed; left:0; right:0; bottom:0; z-index:60;
-    display:grid; grid-template-columns:1fr 1fr; gap:10px;
-    padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    display:grid; grid-template-columns:1fr 1fr; gap:8px;
+    padding:7px 10px calc(7px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
     background:color-mix(in srgb, var(--surface) 94%, transparent);
     backdrop-filter:blur(8px); border-top:1px solid var(--line);
   }
   .sticky-cta a{
     display:flex; align-items:center; justify-content:center; gap:8px;
-    text-decoration:none; font-weight:800; font-size:16.5px;
-    border-radius:999px; min-height:50px; padding:10px;
+    text-decoration:none; font-weight:800; font-size:15px;
+    border-radius:999px; min-height:42px; padding:7px;
   }
   .sticky-cta svg{width:19px;height:19px}
   .sticky-cta .c{background:var(--maroon); color:#fff}
@@ -317,15 +317,15 @@
   .mobile-nav{display:none}
   @media (max-width:859px){
     .mobile-nav{
-      display:flex;gap:8px;overflow-x:auto;padding:10px 16px;
+      display:flex;gap:6px;overflow-x:auto;padding:7px 12px;
       background:var(--surface);border-bottom:1px solid var(--line);
       -webkit-overflow-scrolling:touch;scrollbar-width:none;
     }
     .mobile-nav::-webkit-scrollbar{display:none}
     .mobile-nav a{
-      flex:none;text-decoration:none;font-weight:700;font-size:15px;
+      flex:none;text-decoration:none;font-weight:700;font-size:14px;
       background:var(--green-soft);color:var(--green-deep);
-      padding:8px 16px;border-radius:999px;min-height:40px;
+      padding:6px 12px;border-radius:999px;min-height:34px;
       display:inline-flex;align-items:center;
     }
     @media (prefers-color-scheme: dark){ .mobile-nav a{color:#d9ecd4} }
@@ -338,10 +338,10 @@
     section{padding:40px 0}
     h2{font-size:27px}
     .lead{font-size:16px}
-    .topbar-in{min-height:58px;gap:8px}
+    .topbar-in{min-height:52px;gap:8px}
     .brand b{font-size:14.5px}
     .brand small{font-size:11.5px}
-    .call-btn{padding:8px 12px;font-size:14px}
+    .call-btn{padding:7px 10px;font-size:13px;min-height:38px}
     .hero{padding:30px 0 0}
     .hero h1{font-size:31px;margin-top:14px}
     .hero .sub{font-size:16.5px}
@@ -391,7 +391,7 @@ html[data-theme="dark"] body.tf .card{background:#16241a;border-color:#2a3d2e}
 html[data-theme="dark"] body.tf h1,html[data-theme="dark"] body.tf a{color:#8fce8f}
 html[data-theme="dark"] body.tf footer{color:#a9bda9}
 @media(min-width:860px) and (max-width:1040px){nav.main a{padding:10px 7px;font-size:14.5px}}
-@media(max-width:640px){.theme-btn{width:40px;height:40px;font-size:17px}.topbar-in{gap:7px}.brand{gap:7px}.brand img,.brand .logo-img,.brand .logo{width:36px;height:36px}.call-btn{padding:8px 10px;font-size:13.5px}}
+@media(max-width:640px){.theme-btn{width:38px;height:38px;font-size:16px}.topbar-in{gap:7px}.brand{gap:7px}.brand img,.brand .logo-img,.brand .logo{width:36px;height:36px}.call-btn{padding:8px 10px;font-size:13.5px}}
 @media(max-width:380px){.brand small{display:none}.brand b{font-size:13px}.brand img,.brand .logo-img,.brand .logo{width:33px;height:33px}.theme-btn{width:37px;height:37px}.call-btn{padding:7px 8px;font-size:12.5px}}
 </style>
 </head>
