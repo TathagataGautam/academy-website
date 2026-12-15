@@ -20,7 +20,7 @@ a{color:inherit}.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
 .topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .topbar-in{display:flex;align-items:center;gap:12px;min-height:62px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:48px}
-.brand .logo{width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:19px;flex:none}
+.brand .logo-img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--green);flex:none;background:#fff}
 .brand b{font-family:"Baloo 2",sans-serif;font-size:16px;line-height:1.15;color:var(--green-deep);white-space:nowrap}
 @media(prefers-color-scheme:dark){.brand b{color:#e6f2e2}}
 .brand small{display:block;font-size:12px;font-weight:600;color:var(--muted)}
@@ -83,7 +83,7 @@ footer a{color:#ffd98a;font-weight:700;text-decoration:none}
 </head>
 <body>
 <header class="topbar"><div class="wrap topbar-in">
-<a class="brand" href="index.html"><span class="logo">त</span><span><b>तथागत PSC Academy</b><small>Ramanujganj, Balrampur</small></span></a>
+<a class="brand" href="index.html"><img class="logo-img" src="images/logo.png" alt="तथागत PSC Academy लोगो" width="44" height="44"><span><b>तथागत PSC Academy</b><small>Ramanujganj, Balrampur</small></span></a>
 <a class="call-btn" href="tel:+918959483233">📞 89594 83233</a>
 </div></header>
 <nav class="tabbar" aria-label="मुख्य टैब"><div class="wrap"><a href="index.html" class="">🏠 होम</a><a href="current-affairs.html" class="">📰 Current Affairs</a><a href="quiz.html" class="">❓ Quiz</a><a href="study-material.html" class="active">📚 Study Material</a><a href="free-books.html" class="">📖 Free Books</a><a href="index.html#library" class="">📚 लाइब्रेरी</a><a href="index.html#contact" class="">संपर्क</a></div></nav>
