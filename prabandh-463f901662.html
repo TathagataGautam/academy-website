@@ -14,7 +14,7 @@ document.getElementById("token").value=localStorage.getItem("gh_token")||"";
 function saveToken(){localStorage.setItem("gh_token",document.getElementById("token").value.trim());msg("✅ Token save हो गया")}
 function msg(s){document.getElementById("msg").textContent=s}
 function val(id){return document.getElementById(id).value.trim()}
-function today(){return new Date().toISOString().slice(0,10)}
+function today(){return new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Kolkata"})}
 async function publish(kind){
  var token=localStorage.getItem("gh_token"); if(!token){msg("⚠️ पहले Token save करो");return}
  var entry;
@@ -67,15 +67,16 @@ async function bulkPublish(){
        if(imgFile){imgN++;var ext=(target.split(".").pop()||"jpg").toLowerCase();
          var b64=await imgFile.async("base64");
          var name="images/manual/"+today()+"-"+Date.now()+"-"+imgN+"."+ext;
-         await ghPut(name,b64,token); cur.photo=name;}
+         await ghPut(name,b64,token); cur.photos=cur.photos||[];cur.photos.push(name);if(!cur.photo)cur.photo=name;}
      }
    }
-   if(!text)continue;
+   if(!text)continue; if(/उदाहरण|नियम\s*:|Bulk Template/.test(text))continue;
+   if(/का उदाहरण$/.test(text)||/^\(.*photo.*\)$/i.test(text))continue;
    var m;
    if(m=text.match(/^CA\s*:\s*(.+)/i)){cur={date:today(),title:m[1],points:"",photo:""};ca.push(cur);mode="ca";}
-   else if(m=text.match(/^QUIZ\s*:\s*(\w+)/i)){cur={section:m[1].toLowerCase()};mode="quizwait";}
+   else if(m=text.match(/^QUIZ\s*:\s*(\w+)/i)){var sec=m[1].toLowerCase();if(sec==="vyapam"||sec==="cgssb")sec="cgvyapam";cur={section:sec};mode="quizwait";}
    else if(m=text.match(/^Q\s*:\s*(.+)/i)){cur={date:today(),section:(cur&&cur.section)||"navodaya",q:m[1],options:[],answer:0,why:""};quiz.push(cur);mode="quiz";}
-   else if(mode==="quiz"&&cur&&(m=text.match(/^[A-D]\s*[).]\s*(.+)/))){cur.options.push(m[1]);}
+   else if(mode==="quiz"&&cur&&(m=text.match(/^([A-D])\s*[).]\s*(.+)/))){if("ABCD".indexOf(m[1])===cur.options.length)cur.options.push(m[2]);}
    else if(mode==="quiz"&&cur&&(m=text.match(/^ANS\s*:\s*([A-D])/i))){cur.answer="ABCD".indexOf(m[1].toUpperCase());}
    else if(mode==="quiz"&&cur&&(m=text.match(/^WHY\s*:\s*(.+)/i))){cur.why=m[1];}
    else if(mode==="ca"&&cur){cur.points+=(cur.points?"\n":"")+text.replace(/^[-•]\s*/,"");}
