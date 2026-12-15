@@ -147,6 +147,18 @@ html[data-theme="dark"] body.tf footer{color:#a9bda9}
 <div class="card" style="margin-top:22px"><h3>🗂️ पुराने Current Affairs</h3><ul><li><a href="current-affairs-2026-12-15.html">15 दिसंबर 2026</a></li></ul></div>
 </div></section>
 
+<section class="wrap" id="manual-box" style="display:none"><h2>📌 बाद में जोड़ा गया</h2><div id="manual-list"></div></section>
+<script>
+(function(){var kind="ca";
+fetch("manual.json?t="+Date.now()).then(function(r){return r.json()}).then(function(d){
+var items=[];function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+if(kind==="ca")items=(d.ca||[]).slice().reverse().map(function(x){return '<article class="card"><p><span class="date-badge">'+esc(x.date)+'</span></p><h3>'+esc(x.title)+'</h3>'+(x.photo?'<img src="'+esc(x.photo)+'" loading="lazy" style="width:100%;border-radius:12px">':"")+'<ul>'+String(x.points||"").split("
+").filter(Boolean).map(function(s){return "<li>"+esc(s)+"</li>"}).join("")+"</ul></article>"});
+else if(kind==="study")items=(d.study||[]).slice().reverse().map(function(x){return '<article class="card"><h3>'+esc(x.title)+'</h3><p>'+esc(x.exam)+" · "+esc(x.date)+'</p><a class="btn btn-maroon" href="'+esc(x.link)+'" target="_blank" rel="noopener">Open / खोलें</a></article>'});
+else{var sec=kind.split(":")[1];items=(d.quiz||[]).filter(function(x){return x.section===sec}).slice().reverse().map(function(x,i){return '<article class="card"><h3>'+esc(x.q)+'</h3><ol>'+x.options.map(function(o){return "<li>"+esc(o)+"</li>"}).join("")+'</ol><details><summary>उत्तर देखें / Answer</summary><p><strong>'+esc(x.options[x.answer])+"</strong> — "+esc(x.why)+"</p></details></article>"})}
+if(items.length){document.getElementById("manual-list").innerHTML=items.join("");document.getElementById("manual-box").style.display="block"}
+}).catch(function(){});})();
+</script>
 </main>
 <footer><div class="wrap">
 <b>तथागत PSC Academy</b>

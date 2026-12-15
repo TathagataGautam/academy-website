@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Academy Prabandh</title>
+<style>body{font-family:system-ui,sans-serif;background:#eef5ea;margin:0;padding:16px;color:#17351f}h1{font-size:20px}.card{background:#fff;border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}label{display:block;font-weight:700;margin:10px 0 4px}input,textarea,select{width:100%;box-sizing:border-box;padding:11px;border:1px solid #b9cdb2;border-radius:10px;font-size:16px}button{background:#1d6b35;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-size:16px;font-weight:700;margin-top:14px;width:100%}#msg{font-weight:700;margin:12px 0}.small{font-size:13px;color:#4a5d4e}</style></head><body>
+<h1>तथागत PSC Academy — Content जोड़ें</h1>
+<div class="card"><label>GitHub Token (एक बार डालो, phone में save रहेगा)</label><input id="token" type="password" placeholder="github_pat_..."><button onclick="saveToken()">Token Save करो</button><p class="small">Token कभी किसी को मत भेजो। यह सिर्फ़ इसी phone के browser में रहता है।</p></div>
+<div id="msg"></div>
+<div class="card"><h2>📰 Current Affairs</h2><label>Heading</label><input id="ca-title"><label>Points (हर point नई line में)</label><textarea id="ca-points" rows="5"></textarea><label>Photo link (चाहो तो)</label><input id="ca-photo"><button onclick="publish('ca')">Current Affairs Publish करो</button></div>
+<div class="card"><h2>❓ Quiz प्रश्न</h2><label>Section</label><select id="q-sec"><option value="navodaya">Navodaya</option><option value="sainik">Sainik School</option><option value="cgpsc">CGPSC</option><option value="cgvyapam">CG Vyapam</option></select><label>प्रश्न</label><textarea id="q-q" rows="2"></textarea><label>Option 1</label><input id="q-o1"><label>Option 2</label><input id="q-o2"><label>Option 3</label><input id="q-o3"><label>Option 4</label><input id="q-o4"><label>सही उत्तर</label><select id="q-a"><option value="0">Option 1</option><option value="1">Option 2</option><option value="2">Option 3</option><option value="3">Option 4</option></select><label>Explanation</label><textarea id="q-why" rows="2"></textarea><button onclick="publish('quiz')">Quiz Publish करो</button></div>
+<div class="card"><h2>📚 Study Material</h2><label>Title</label><input id="s-title"><label>किस exam के लिए</label><input id="s-exam" placeholder="Navodaya / Sainik / CGPSC"><label>PDF या link</label><input id="s-link"><button onclick="publish('study')">Study Material Publish करो</button></div>
+<script>
+var REPO="TathagataGautam/academy-website",FILE="manual.json";
+document.getElementById("token").value=localStorage.getItem("gh_token")||"";
+function saveToken(){localStorage.setItem("gh_token",document.getElementById("token").value.trim());msg("✅ Token save हो गया")}
+function msg(s){document.getElementById("msg").textContent=s}
+function val(id){return document.getElementById(id).value.trim()}
+function today(){return new Date().toISOString().slice(0,10)}
+async function publish(kind){
+ var token=localStorage.getItem("gh_token"); if(!token){msg("⚠️ पहले Token save करो");return}
+ var entry;
+ if(kind==="ca"){if(!val("ca-title")){msg("⚠️ Heading लिखो");return}entry={date:today(),title:val("ca-title"),points:val("ca-points"),photo:val("ca-photo")}}
+ if(kind==="quiz"){if(!val("q-q")){msg("⚠️ प्रश्न लिखो");return}entry={date:today(),section:val("q-sec"),q:val("q-q"),options:[val("q-o1"),val("q-o2"),val("q-o3"),val("q-o4")],answer:+val("q-a"),why:val("q-why")}}
+ if(kind==="study"){if(!val("s-title")||!val("s-link")){msg("⚠️ Title और link लिखो");return}entry={date:today(),title:val("s-title"),exam:val("s-exam"),link:val("s-link")}}
+ msg("⏳ Publish हो रहा है...");
+ try{
+  var h={Authorization:"Bearer "+token,Accept:"application/vnd.github+json"};
+  var r=await fetch("https://api.github.com/repos/"+REPO+"/contents/"+FILE,{headers:h});
+  if(!r.ok)throw new Error("token/repo "+r.status);
+  var j=await r.json();
+  var data=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,"")))));
+  data[kind]=data[kind]||[];data[kind].push(entry);
+  var body={message:"Manual "+kind+" add "+today(),content:btoa(unescape(encodeURIComponent(JSON.stringify(data,null,1)))),sha:j.sha};
+  var r2=await fetch("https://api.github.com/repos/"+REPO+"/contents/"+FILE,{method:"PUT",headers:h,body:JSON.stringify(body)});
+  if(!r2.ok)throw new Error("publish "+r2.status);
+  msg("✅ Publish हो गया! 1-2 minute में website पर दिखेगा।");
+ }catch(e){msg("❌ नहीं हुआ: "+e.message+" — token जाँचो")}
+}
+</script></body></html>
