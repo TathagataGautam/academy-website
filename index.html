@@ -318,6 +318,8 @@
 
   /* ---------- mobile quick nav ---------- */
   .mobile-nav{display:none}
+    .mobile-nav{position:relative}
+    .mobile-nav::after{content:"›";position:absolute;right:2px;top:50%;transform:translateY(-50%);color:#ffd98a;font-weight:800;font-size:18px;pointer-events:none}
   @media (max-width:859px){
     .mobile-nav{
       display:flex;gap:6px;overflow-x:auto;padding:7px 12px;
@@ -413,15 +415,14 @@ html[data-theme="dark"] body.tf footer{color:#a9bda9}
       <span><b>तथागत PSC Academy</b><small>Ramanujganj, Balrampur</small></span>
     </a>
     <nav class="main" aria-label="मुख्य">
-      <a href="#courses">कोर्स</a>
-      <a href="current-affairs.html">Current Affairs</a>
-      <a href="quiz.html">Entrance Exam Quiz</a>
-      <a href="quiz-cgpsc.html">CGPSC Quiz</a>
-      <a href="quiz-cgvyapam.html">CGSSB Quiz</a>
-      <a href="study-material.html">Study Material</a>
-      <a href="free-books.html">Free Books</a>
-      <a href="#library">लाइब्रेरी</a>
-      <a href="#contact">संपर्क</a>
+      <a href="#top">होम</a>
+      <a href="navodaya.html">Navodaya</a>
+      <a href="cg-prayas.html">CG Prayas</a>
+      <a href="sainik.html">Sainik</a>
+      <a href="cgpsc.html">CGPSC</a>
+      <a href="cgssb.html">CGSSB</a>
+      <a href="library-books.html">Library &amp; Books</a>
+      <a href="contact.html">संपर्क</a>
     </nav>
     <a class="lang-btn" href="en/" hreflang="en" aria-label="View in English">EN</a>
     <button class="theme-btn" type="button" aria-label="Dark mode करें" title="Dark / Light mode"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button>
@@ -434,14 +435,13 @@ html[data-theme="dark"] body.tf footer{color:#a9bda9}
 
 <nav class="mobile-nav" aria-label="मुख्य टैब">
   <a href="#top">🏠 होम</a>
-  <a href="current-affairs.html">📰 Current Affairs</a>
-  <a href="quiz.html">🎓 Entrance Exam Quiz</a>
-  <a href="quiz-cgpsc.html">🏛️ CGPSC Quiz</a>
-  <a href="quiz-cgvyapam.html">📋 CGSSB Quiz</a>
-  <a href="study-material.html">📚 Study Material</a>
-  <a href="free-books.html">📖 Free Books</a>
-  <a href="#library">📚 लाइब्रेरी</a>
-  <a href="#contact">संपर्क</a>
+  <a href="navodaya.html">🏫 Navodaya</a>
+  <a href="cg-prayas.html">🌱 CG Prayas</a>
+  <a href="sainik.html">🪖 Sainik</a>
+  <a href="cgpsc.html">🏛️ CGPSC</a>
+  <a href="cgssb.html">📋 CGSSB</a>
+  <a href="library-books.html">📚 Library &amp; Books</a>
+  <a href="contact.html">संपर्क</a>
 </nav>
 
 
