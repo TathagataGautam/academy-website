@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
+<script>(function(){try{var t=localStorage.getItem("tathagata-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <title>Study Material — तथागत PSC Academy, Ramanujganj</title>
 <meta name="description" content="Navodaya JNVST और Sainik School AISSEE परीक्षा पैटर्न, टेस्ट सीरीज़ और अभ्यास सामग्री — तथागत PSC Academy, Ramanujganj, Balrampur।" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -80,10 +81,40 @@ footer a{color:#ffd98a;font-weight:700;text-decoration:none}
  table{font-size:14.5px}th,td{padding:9px 10px}
 }
 </style>
+<style>
+/* Dark / Light mode toggle */
+html[data-theme="light"]{color-scheme:light;--bg:#fbfcf8;--surface:#ffffff;--ink:#1d2a1e;--muted:#55645a;--green:#1e4d2b;--green-deep:#14351e;--green-soft:#e7f0e4;--maroon:#7c1d23;--maroon-soft:#f7e8e6;--gold:#c98a1b;--line:#dde5d8;--wa:#1faa55;--shadow:0 10px 30px rgba(20,53,30,.10)}
+html[data-theme="dark"]{color-scheme:dark;--bg:#0e1710;--surface:#16241a;--ink:#eef4ec;--muted:#a9bda9;--green:#2c6b3e;--green-deep:#0f2a17;--green-soft:#1b3322;--maroon:#c65b61;--maroon-soft:#33201f;--gold:#e0a83e;--line:#2a3d2e;--wa:#1faa55;--shadow:0 10px 30px rgba(0,0,0,.35)}
+body{transition:background-color .25s ease,color .25s ease}
+.theme-btn{margin-left:auto;flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-size:19px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.theme-btn:hover{border-color:var(--green)}
+.theme-btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.theme-btn .t-sun{display:none}
+html[data-theme="dark"] .theme-btn .t-sun{display:inline}
+html[data-theme="dark"] .theme-btn .t-moon{display:none}
+.topbar-in .call-btn{margin-left:0}
+html[data-theme="dark"] .brand b{color:#e6f2e2}
+html[data-theme="dark"] .page-head h1,html[data-theme="dark"] h2,html[data-theme="dark"] .card h3,html[data-theme="dark"] .course-card h3,html[data-theme="dark"] .hero-card .batch{color:#cfe6cf}
+html[data-theme="dark"] .check-list svg,html[data-theme="dark"] .why-item .ic,html[data-theme="dark"] summary .plus{color:#8fce8f}
+html[data-theme="dark"] .mobile-nav a,html[data-theme="dark"] .card .btn-ghost{color:#d9ecd4}
+html[data-theme="dark"] .opts button.correct{background:#173d24;color:#b9e7c6;border-color:#2f9e5f}
+html[data-theme="dark"] .opts button.wrong{background:#3d1d1a;color:#f3c1bb;border-color:#c65b61}
+html[data-theme="light"] .brand b,html[data-theme="light"] .page-head h1,html[data-theme="light"] h2,html[data-theme="light"] .card h3,html[data-theme="light"] .course-card h3,html[data-theme="light"] .hero-card .batch,html[data-theme="light"] .mobile-nav a,html[data-theme="light"] .card .btn-ghost{color:var(--green-deep)}
+html[data-theme="light"] .check-list svg,html[data-theme="light"] .why-item .ic,html[data-theme="light"] summary .plus{color:var(--green)}
+.theme-float{position:fixed;top:14px;right:14px;z-index:99;margin:0;box-shadow:var(--shadow)}
+html[data-theme="dark"] body.tf{background:#0e1710;color:#eef4ec}
+html[data-theme="dark"] body.tf .card{background:#16241a;border-color:#2a3d2e}
+html[data-theme="dark"] body.tf h1,html[data-theme="dark"] body.tf a{color:#8fce8f}
+html[data-theme="dark"] body.tf footer{color:#a9bda9}
+@media(min-width:860px) and (max-width:1040px){nav.main a{padding:10px 7px;font-size:14.5px}}
+@media(max-width:640px){.theme-btn{width:40px;height:40px;font-size:17px}.topbar-in{gap:7px}.brand{gap:7px}.brand img,.brand .logo-img,.brand .logo{width:36px;height:36px}.call-btn{padding:8px 10px;font-size:13.5px}}
+@media(max-width:380px){.brand small{display:none}.brand b{font-size:13px}.brand img,.brand .logo-img,.brand .logo{width:33px;height:33px}.theme-btn{width:37px;height:37px}.call-btn{padding:7px 8px;font-size:12.5px}}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="wrap topbar-in">
 <a class="brand" href="index.html"><img class="logo-img" src="images/logo.png" alt="तथागत PSC Academy लोगो" width="44" height="44"><span><b>तथागत PSC Academy</b><small>Ramanujganj, Balrampur</small></span></a>
+<button class="theme-btn" type="button" aria-label="Dark mode करें" title="Dark / Light mode"><span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span></button>
 <a class="call-btn" href="tel:+918959483233">📞 89594 83233</a>
 </div></header>
 <nav class="tabbar" aria-label="मुख्य टैब"><div class="wrap"><a href="index.html" class="">🏠 होम</a><a href="current-affairs.html" class="">📰 Current Affairs</a><a href="quiz.html" class="">❓ Quiz</a><a href="study-material.html" class="active">📚 Study Material</a><a href="free-books.html" class="">📖 Free Books</a><a href="index.html#library" class="">📚 लाइब्रेरी</a><a href="index.html#contact" class="">संपर्क</a></div></nav>
@@ -155,5 +186,6 @@ Navodaya Online Class · Sainik School Online Coaching · CGPSC Coaching · Tath
 <a class="w" href="https://wa.me/918959483233" target="_blank" rel="noopener">WhatsApp करें</a>
 </div>
 
+<script>(function(){var b=document.querySelector(".theme-btn");if(!b)return;function label(){var d=document.documentElement.getAttribute("data-theme")==="dark";b.setAttribute("aria-label",d?"Light mode करें":"Dark mode करें");b.setAttribute("aria-pressed",d?"true":"false");}label();b.addEventListener("click",function(){var d=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",d);try{localStorage.setItem("tathagata-theme",d);}catch(e){}label();});})();</script>
 </body>
 </html>
