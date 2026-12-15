@@ -3,6 +3,7 @@
 <h1>तथागत PSC Academy — Content जोड़ें</h1>
 <div class="card"><label>GitHub Token (एक बार डालो, phone में save रहेगा)</label><input id="token" type="password" placeholder="github_pat_..."><button onclick="saveToken()">Token Save करो</button><p class="small">Token कभी किसी को मत भेजो। यह सिर्फ़ इसी phone के browser में रहता है।</p></div>
 <div id="msg"></div>
+<div class="card"><h2>🗑️ ग़लत डला content हटाएँ</h2><p class="small">पहले list लाओ, फिर जो हटाना है उसके सामने Delete दबाओ।</p><button onclick="loadManual()">List लाओ</button><div id="del-list"></div></div>
 <div class="card"><h2>📰 Current Affairs</h2><label>Heading</label><input id="ca-title"><label>Points (हर point नई line में)</label><textarea id="ca-points" rows="5"></textarea><label>Photo link (चाहो तो)</label><input id="ca-photo"><button onclick="publish('ca')">Current Affairs Publish करो</button></div>
 <div class="card"><h2>❓ Quiz प्रश्न</h2><label>Section</label><select id="q-sec"><option value="navodaya">Navodaya</option><option value="sainik">Sainik School</option><option value="cgpsc">CGPSC</option><option value="cgvyapam">CG Vyapam</option></select><label>प्रश्न</label><textarea id="q-q" rows="2"></textarea><label>Option 1</label><input id="q-o1"><label>Option 2</label><input id="q-o2"><label>Option 3</label><input id="q-o3"><label>Option 4</label><input id="q-o4"><label>सही उत्तर</label><select id="q-a"><option value="0">Option 1</option><option value="1">Option 2</option><option value="2">Option 3</option><option value="3">Option 4</option></select><label>Explanation</label><textarea id="q-why" rows="2"></textarea><button onclick="publish('quiz')">Quiz Publish करो</button></div>
 <div class="card"><h2>📚 Study Material</h2><label>Title</label><input id="s-title"><label>किस exam के लिए</label><input id="s-exam" placeholder="Navodaya / Sainik / CGPSC"><label>PDF या link</label><input id="s-link"><button onclick="publish('study')">Study Material Publish करो</button></div>
@@ -92,5 +93,35 @@ async function bulkPublish(){
   await ghPut(FILE,btoa(unescape(encodeURIComponent(JSON.stringify(data,null,1)))),token,j.sha);
   bm.textContent="✅ Bulk publish हो गया: "+ca.length+" Current Affairs, "+quiz.length+" Quiz, "+imgN+" photo। 1-2 minute में website पर दिखेगा।";
  }catch(e){bm.textContent="❌ नहीं हुआ: "+e.message}
+}
+
+var manualCache=null,manualSha=null;
+async function loadManual(){
+ var token=localStorage.getItem("gh_token"); var box=document.getElementById("del-list");
+ if(!token){box.textContent="⚠️ पहले Token save करो";return}
+ box.textContent="⏳ List आ रही है...";
+ try{
+  var r=await fetch("https://api.github.com/repos/"+REPO+"/contents/"+FILE,{headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json"}});
+  if(!r.ok)throw new Error(r.status);
+  var j=await r.json(); manualSha=j.sha;
+  manualCache=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,"")))));
+  var html="";
+  [["ca","📰 Current Affairs"],["quiz","❓ Quiz"],["study","📚 Study Material"]].forEach(function(pair){
+    (manualCache[pair[0]]||[]).forEach(function(x,i){
+      var label=x.title||x.q||"";
+      html+='<p>'+pair[1]+' · '+x.date+' · '+label.replace(/</g,"&lt;")+' <button style="width:auto;padding:6px 14px;background:#a11" onclick="delManual(\''+pair[0]+'\','+i+')">Delete</button></p>';
+    });
+  });
+  box.innerHTML=html||"अभी कुछ manual नहीं डला है।";
+ }catch(e){box.textContent="❌ List नहीं आई: "+e.message}
+}
+async function delManual(kind,idx){
+ if(!confirm("यह content website से हट जाएगा। पक्का?"))return;
+ var token=localStorage.getItem("gh_token");
+ manualCache[kind].splice(idx,1);
+ try{
+  await ghPut(FILE,btoa(unescape(encodeURIComponent(JSON.stringify(manualCache,null,1)))),token,manualSha);
+  document.getElementById("del-list").textContent="✅ हट गया। 1-2 minute में website से गायब हो जाएगा।";
+ }catch(e){document.getElementById("del-list").textContent="❌ नहीं हटा: "+e.message}
 }
 </script></body></html>
