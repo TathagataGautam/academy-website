@@ -70,6 +70,10 @@ th{background:var(--green-soft);font-family:"Baloo 2",sans-serif}
 .opts button.correct{border-color:#1faa55;background:#e4f6ea;color:#14532d}
 .opts button.wrong{border-color:#c0392b;background:#fdecea;color:#7b1d16}
 .explain{display:none;margin-top:10px;background:var(--green-soft);border-radius:10px;padding:9px 12px;font-weight:600;font-size:14.5px;line-height:1.5}
+.bi-2{display:block;margin-top:2px;color:var(--muted);font-weight:600}
+.qcard h3 .bi-2{font-size:.95em}
+.opts .bi-opt,li .bi-opt{color:var(--muted);font-weight:600}
+.opts button.correct .bi-opt,.opts button.wrong .bi-opt{color:inherit;opacity:.85}
 .score{display:none;margin-top:24px;background:var(--green-deep);color:#fff;border-radius:var(--radius);padding:24px;text-align:center}
 .score .big{font-family:"Baloo 2",sans-serif;font-size:40px;font-weight:800;color:#ffd98a}
 footer{background:var(--green-deep);color:#d8e6d0;padding:34px 0 28px;margin-top:10px}
@@ -164,7 +168,7 @@ fetch("../manual.json?t="+Date.now()).then(function(r){return r.json()}).then(fu
 var items=[];function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 if(kind==="ca")items=(d.ca||[]).slice().reverse().map(function(x){return '<article class="card"><p><span class="date-badge">'+esc(x.date)+'</span></p><h3>'+esc(x.title)+'</h3>'+(x.photos||(x.photo?[x.photo]:[])).map(function(ph){return '<img src="'+esc(ph.indexOf("http")===0?ph:"../"+ph)+'" loading="lazy" style="width:100%;border-radius:12px">'}).join("")+'<ul>'+String(x.points||"").split(String.fromCharCode(10)).filter(Boolean).map(function(s){return "<li>"+esc(s)+"</li>"}).join("")+"</ul></article>"});
 else if(kind==="study")items=(d.study||[]).slice().reverse().map(function(x){return '<article class="card"><h3>'+esc(x.title)+'</h3><p>'+esc(x.exam)+" · "+esc(x.date)+'</p><a class="btn btn-maroon" href="'+esc(x.link)+'" target="_blank" rel="noopener">Open / खोलें</a></article>'});
-else{var sec=kind.split(":")[1];items=(d.quiz||[]).filter(function(x){return x.section===sec}).slice().reverse().map(function(x,i){return '<article class="card"><h3>'+esc(x.q)+'</h3><ol>'+x.options.map(function(o){return "<li>"+esc(o)+"</li>"}).join("")+'</ol><details><summary>उत्तर देखें / Answer</summary><p><strong>'+esc(x.options[x.answer])+"</strong> — "+esc(x.why)+"</p></details></article>"})}
+else{var sec=kind.split(":")[1];var bi=function(s,opt){s=String(s||"");var i=s.indexOf(" / ");if(i<0)return esc(s);var a=s.slice(0,i),b=s.slice(i+3);if(!(/[ऀ-ॿ]/.test(a)||/[ऀ-ॿ]/.test(b)))return esc(s);return opt?esc(a)+' <span class="bi-opt">('+esc(b)+")</span>":esc(a)+'<span class="bi-2">'+esc(b)+"</span>"};items=(d.quiz||[]).filter(function(x){return x.section===sec}).slice().reverse().map(function(x,i){return '<article class="card"><h3>'+bi(x.q)+'</h3><ol>'+x.options.map(function(o){return "<li>"+bi(o,true)+"</li>"}).join("")+'</ol><details><summary>उत्तर देखें (Answer)</summary><p><strong>'+bi(x.options[x.answer],true)+"</strong> — "+bi(x.why)+"</p></details></article>"})}
 if(items.length){document.getElementById("manual-list").innerHTML=items.join("");document.getElementById("manual-box").style.display="block"}
 }).catch(function(){});})();
 </script>
