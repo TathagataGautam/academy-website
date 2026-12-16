@@ -11,7 +11,12 @@
 <meta property="og:title" content="तथागत PSC Academy — Navodaya + Sainik School Online Coaching, Ramanujganj" />
 <meta property="og:description" content="कक्षा 4–5 के लिए Navodaya Online Class — 6th Entrance 2028 | JNVST Online Coaching: live class + recording, Hindi-English, ₹6,020/वर्ष (₹6,000 fees + ₹20 processing fee)। CGPSC/CG Vyapam तैयारी और Library भी। Call: +91 89594 83233" />
 <meta property="og:type" content="website" />
-<meta property="og:image" content="https://academy.tathagatapsc.in/images/logo.png" />
+<link rel="canonical" href="https://academy.tathagatapsc.in/" />
+<meta property="og:url" content="https://academy.tathagatapsc.in/" />
+<meta property="og:image" content="https://academy.tathagatapsc.in/images/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="images/logo.png" />
 <link rel="alternate" hreflang="hi" href="https://academy.tathagatapsc.in/" />
 <link rel="alternate" hreflang="en" href="https://academy.tathagatapsc.in/en/" />
@@ -21,25 +26,196 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "EducationalOrganization",
-  "name": "तथागत PSC Academy",
-  "alternateName": "Tathagata PSC Academy",
-  "telephone": "+91 89594 83233",
-  "address": {
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "EducationalOrganization",
+    "LocalBusiness"
+   ],
+   "@id": "https://academy.tathagatapsc.in/#organization",
+   "name": "तथागत PSC Academy",
+   "alternateName": "Tathagata PSC Academy",
+   "url": "https://academy.tathagatapsc.in/",
+   "logo": "https://academy.tathagatapsc.in/images/logo.png",
+   "image": "https://academy.tathagatapsc.in/images/og-image.png",
+   "description": "Ramanujganj (Balrampur, Chhattisgarh) में Navodaya (JNVST) और Sainik School (AISSEE) की online/offline coaching, CG Prayas, CGPSC व CG Vyapam की तैयारी और Tathagata Library।",
+   "telephone": "+91-89594-83233",
+   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Ward No 04, Durga Mandap, Jail Road",
     "addressLocality": "Ramanujganj",
     "addressRegion": "Chhattisgarh",
     "addressCountry": "IN"
-  },
-  "sameAs": [
+   },
+   "areaServed": [
+    {
+     "@type": "AdministrativeArea",
+     "name": "Balrampur, Chhattisgarh"
+    },
+    {
+     "@type": "State",
+     "name": "Chhattisgarh"
+    },
+    {
+     "@type": "Country",
+     "name": "India"
+    }
+   ],
+   "knowsLanguage": [
+    "hi",
+    "en"
+   ],
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+91-89594-83233",
+    "contactType": "admissions",
+    "areaServed": "IN",
+    "availableLanguage": [
+     "Hindi",
+     "English"
+    ]
+   },
+   "sameAs": [
     "https://t.me/tathagata_psc",
     "https://t.me/tathagata_navodaya",
-    "https://www.instagram.com/tathagata_academy",
     "https://www.youtube.com/@tathagata_academy",
-    "https://www.youtube.com/@tathagataprep"
-  ]
+    "https://www.youtube.com/@tathagataprep",
+    "https://www.instagram.com/tathagata_academy",
+    "https://www.tathagatapsc.in/"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://academy.tathagatapsc.in/#website",
+   "url": "https://academy.tathagatapsc.in/",
+   "name": "तथागत PSC Academy",
+   "inLanguage": "hi-IN",
+   "publisher": {
+    "@id": "https://academy.tathagatapsc.in/#organization"
+   }
+  },
+  {
+   "@type": "Library",
+   "@id": "https://academy.tathagatapsc.in/#library",
+   "name": "Tathagata Library, Ramanujganj",
+   "url": "https://academy.tathagatapsc.in/library-books.html",
+   "telephone": "+91-89594-83233",
+   "priceRange": "₹500 प्रति माह",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Ward No 04, Durga Mandap, Jail Road",
+    "addressLocality": "Ramanujganj",
+    "addressRegion": "Chhattisgarh",
+    "addressCountry": "IN"
+   },
+   "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+     "Monday",
+     "Tuesday",
+     "Wednesday",
+     "Thursday",
+     "Friday",
+     "Saturday",
+     "Sunday"
+    ],
+    "opens": "06:00",
+    "closes": "01:00"
+   },
+   "parentOrganization": {
+    "@id": "https://academy.tathagatapsc.in/#organization"
+   }
+  },
+  {
+   "@type": "Course",
+   "@id": "https://academy.tathagatapsc.in/#navodaya-2028",
+   "name": "Navodaya Online Class — 6th Entrance 2028 | JNVST Online Coaching",
+   "description": "कक्षा 4 और 5 के बच्चों के लिए 2028 Navodaya (JNVST) की live online class शाम 4:00–6:00 बजे, हर class की recording, Hindi-English माध्यम।",
+   "inLanguage": [
+    "hi",
+    "en"
+   ],
+   "provider": {
+    "@id": "https://academy.tathagatapsc.in/#organization"
+   },
+   "educationalLevel": "कक्षा 4–5",
+   "url": "https://www.tathagatapsc.in/courses/868633",
+   "hasCourseInstance": {
+    "@type": "CourseInstance",
+    "courseMode": "online",
+    "courseWorkload": "P1Y"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "6020",
+    "priceCurrency": "INR",
+    "availability": "https://schema.org/InStock",
+    "url": "https://www.tathagatapsc.in/courses/868633"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "2028 batch किन बच्चों के लिए है?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "यह batch उन बच्चों के लिए है जो अभी कक्षा 4 और 5 में हैं और 2028 में कक्षा 6 में Navodaya (JNVST) की प्रवेश परीक्षा देंगे। Sainik School (AISSEE) की Fighter Batch जल्द शुरू होगी। तैयारी अभी से शुरू करने से नींव मज़बूत बनती है।"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Fees कितनी है?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Online batch की fees पूरे साल की ₹6,020 है — इसमें ₹6,000 fees + ₹20 processing fee शामिल है। Offline mode की fees जानने के लिए call करें: +91 89594 83233"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Online class कैसे होती है? क्या recording मिलती है?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Class live होती है, बच्चा घर से मोबाइल पर जुड़ता है। हर class की recording भी मिलती है, ताकि कोई class छूट जाए तो बाद में देखकर पूरा किया जा सके। पढ़ाई Hindi–English दोनों माध्यम में होती है।"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "क्या बच्चा academy आकर offline भी पढ़ सकता है?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "हाँ। Ramanujganj और आस-पास के बच्चों के लिए offline mode भी उपलब्ध है। Academy का पता: Ward No 04, Durga Mandap, Jail Road, Ramanujganj।"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Library में कौन आ सकता है? Fees कितनी है?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Tathagata Library बाहर के विद्यार्थियों के लिए भी खुली है — academy में admission होना ज़रूरी नहीं। समय सुबह 6 बजे से रात 1 बजे तक, fees ₹500 प्रति महीना (full time)। प्रतियोगी परीक्षाओं की किताबें library में उपलब्ध हैं।"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "CGPSC / CG Vyapam की तैयारी के लिए क्या सुविधा है?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Academy में CGPSC / CG Vyapam की तैयारी का मार्गदर्शन मिलता है। साथ ही Telegram group में रोज़ छत्तीसगढ़ करेंट अफेयर्स और 1 quiz poll आते हैं, और Library में पढ़ाई की जगह व किताबें उपलब्ध हैं। जानकारी के लिए call करें।"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Admission कैसे लें?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "सबसे आसान तरीक़ा — call करें: +91 89594 83233 या WhatsApp पर message करें। हम आपको batch, समय और fees की पूरी जानकारी देकर admission की प्रक्रिया बता देंगे।"
+     }
+    }
+   ]
+  }
+ ]
 }
 </script>
 <style>
@@ -519,7 +695,7 @@ html[data-theme="dark"] body.tf footer{color:#a9bda9}
           <p>छत्तीसगढ़ की सरकारी परीक्षाओं — <strong>CGPSC</strong> और <strong>CG Vyapam</strong> — की तैयारी के लिए मार्गदर्शन और पढ़ाई का माहौल, अपने ही शहर Ramanujganj में।</p>
           <ul class="check-list">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>रोज़ <strong>छत्तीसगढ़ करेंट अफेयर्स</strong> — Telegram group में, परीक्षा में आने वाले विषयों पर</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>रोज़ <strong>3 quiz poll</strong> — पढ़ा हुआ उसी दिन परखें</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>रोज़ <strong>1 quiz poll</strong> — पढ़ा हुआ उसी दिन परखें</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Academy की <strong>Library</strong> में प्रतियोगी परीक्षाओं की किताबें और शांत पढ़ाई की जगह</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Form और महत्वपूर्ण तारीख़ों की जानकारी समय पर</span></li>
           </ul>
@@ -616,7 +792,7 @@ html[data-theme="dark"] body.tf footer{color:#a9bda9}
         <div class="why-item">
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg></div>
           <h3>रोज़ करेंट अफेयर्स + Quiz</h3>
-          <p>Telegram group में रोज़ परीक्षा-उपयोगी करेंट अफेयर्स और 3 quiz poll — पढ़ाई class के बाहर भी चलती रहती है।</p>
+          <p>Telegram group में रोज़ परीक्षा-उपयोगी करेंट अफेयर्स और 1 quiz poll — पढ़ाई class के बाहर भी चलती रहती है।</p>
         </div>
         <div class="why-item">
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-5.3-7-11a7 7 0 0 1 14 0c0 5.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
@@ -716,7 +892,7 @@ html[data-theme="dark"] body.tf footer{color:#a9bda9}
         </details>
         <details>
           <summary>CGPSC / CG Vyapam की तैयारी के लिए क्या सुविधा है?<span class="plus">+</span></summary>
-          <p>Academy में CGPSC / CG Vyapam की तैयारी का मार्गदर्शन मिलता है। साथ ही Telegram group में रोज़ <strong>छत्तीसगढ़ करेंट अफेयर्स</strong> और <strong>3 quiz poll</strong> आते हैं, और Library में पढ़ाई की जगह व किताबें उपलब्ध हैं। जानकारी के लिए call करें।</p>
+          <p>Academy में CGPSC / CG Vyapam की तैयारी का मार्गदर्शन मिलता है। साथ ही Telegram group में रोज़ <strong>छत्तीसगढ़ करेंट अफेयर्स</strong> और <strong>1 quiz poll</strong> आते हैं, और Library में पढ़ाई की जगह व किताबें उपलब्ध हैं। जानकारी के लिए call करें।</p>
         </details>
         <details>
           <summary>Admission कैसे लें?<span class="plus">+</span></summary>
