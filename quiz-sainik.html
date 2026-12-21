@@ -101,6 +101,13 @@ footer a{color:#ffd98a;font-weight:700;text-decoration:none}
  .card{padding:16px 15px}.qcard{padding:12px 13px}.btn{width:auto}
  table{font-size:14.5px}th,td{padding:9px 10px}
 }
+.setlist{margin-top:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}
+.setlist>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 14px;font-weight:800;font-size:16px;line-height:1.35;min-height:48px;color:var(--ink)}
+.setlist>summary::-webkit-details-marker{display:none}
+.setlist>summary:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.setlist .chev{margin-left:auto;flex:none;width:30px;height:30px;border-radius:50%;background:var(--maroon);color:#fff;display:inline-flex;align-items:center;justify-content:center;transition:transform .2s ease}
+.setlist[open ] .chev{transform:rotate(180deg)}
+.setlist-body{padding:2px 14px 8px;border-top:1px solid var(--line)}
 .lang-btn{margin-left:auto;flex:none;text-decoration:none;font-weight:800;font-size:13.5px;color:var(--green-deep);border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 11px;min-height:38px;display:inline-flex;align-items:center}
 html[data-theme="dark"] .lang-btn{color:#d9ecd4}
 .topbar-in .theme-btn{margin-left:0}
