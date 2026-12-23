@@ -94,6 +94,11 @@ th{background:var(--green-soft);font-family:"Baloo 2",sans-serif}
 .opts button.correct .bi-opt,.opts button.wrong .bi-opt{color:inherit;opacity:.85}
 .score{display:none;margin-top:24px;background:var(--green-deep);color:#fff;border-radius:var(--radius);padding:24px;text-align:center}
 .score .big{font-family:"Baloo 2",sans-serif;font-size:40px;font-weight:800;color:#ffd98a}
+.score .funnel{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.25)}
+.score .funnel h3{color:#ffd98a;font-size:19px;margin:0 0 6px}
+.score .funnel p{margin:4px 0;font-size:15.5px;line-height:1.55;color:#eef4ec}
+.score .funnel .btn{margin:8px 4px 0}
+.btn-gold{background:#ffd98a;color:#14351e}
 footer{background:var(--green-deep);color:#d8e6d0;padding:34px 0 28px;margin-top:10px}
 footer b{font-family:"Baloo 2",sans-serif;font-size:19px;color:#fff}
 footer p{margin:4px 0 0;font-size:15px}
@@ -191,7 +196,14 @@ html[data-theme="dark"] body.tf footer{color:#a9bda9}
 <h3>इस गद्यांश का सबसे उपयुक्त शीर्षक कौन-सा है?</h3><div class="opts"><button type="button" onclick="answer(this,4,0)">A. रेलगाड़ी की गति</button><button type="button" onclick="answer(this,4,1)">B. गर्मी की छुट्टियाँ</button><button type="button" onclick="answer(this,4,2)">C. देवदार के पेड़</button><button type="button" onclick="answer(this,4,3)">D. पहाड़ों की यात्रा</button></div>
 <div class="explain" id="e4">💡 पूरे गद्यांश में राहुल की पहाड़ों की यात्रा का वर्णन है।</div></div>
 <div class="score" id="score"><div class="big" id="scoreText"></div><p id="scoreMsg"></p>
-<a class="btn btn-wa" href="quiz.html">दूसरा Section खेलें</a></div>
+<div class="funnel">
+<h3>Navodaya Online Class — 6th Entrance 2028 | JNVST Online Coaching</h3>
+<p>कक्षा 4 के बच्चे Navodaya + Sainik दोनों की तैयारी करते हैं; कक्षा 5 के बच्चे सिर्फ़ AISSEE (Sainik School) की तैयारी कर पाएँगे।</p>
+<p>Live Online Class शाम 4:00–6:00 बजे, Recording के साथ · पूरे साल की Fees ₹5,020 (₹10,020 से 50% Off)</p>
+<a class="btn btn-gold" href="navodaya.html" onclick="gaEvent('batch_info_click','navodaya')">2028 बैच की जानकारी देखें</a>
+<a class="btn btn-wa" id="waFunnel" href="https://wa.me/918959483233?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%2C%20%E0%A4%AE%E0%A5%87%E0%A4%B0%E0%A5%87%20%E0%A4%AC%E0%A4%9A%E0%A5%8D%E0%A4%9A%E0%A5%87%20%E0%A4%A8%E0%A5%87%20%E0%A4%AE%E0%A5%81%E0%A4%AB%E0%A4%BC%E0%A5%8D%E0%A4%A4%20Navodaya%20%E0%A4%9F%E0%A5%87%E0%A4%B8%E0%A5%8D%E0%A4%9F%20%E0%A4%A6%E0%A4%BF%E0%A4%AF%E0%A4%BE%20%E0%A4%B9%E0%A5%88%E0%A5%A4%202028%20%E0%A4%AC%E0%A5%88%E0%A4%9A%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener" onclick="gaEvent('whatsapp_click','navodaya_quiz')">WhatsApp पर पूछें</a>
+</div>
+<p><a class="btn btn-wa" href="quiz.html">दूसरा Section खेलें</a></p></div>
 
 </div></section>
 
@@ -210,9 +222,11 @@ Navodaya Online Class · Sainik School Online Coaching · CGPSC Coaching · Tath
 
 <script>
 var ANSWERS=[2,3,0,1,3],done={},score=0,total=5;
+function gaEvent(name,label){try{if(typeof gtag==="function")gtag("event",name,{event_category:"quiz",event_label:label||"navodaya-hindi-set-6",quiz_slug:"navodaya-hindi-set-6"});}catch(e){}}
 var MSG=['शानदार! सभी उत्तर सही। 🎉', 'बहुत बढ़िया! थोड़ा और अभ्यास और पूरा Score आपका।', 'कोई बात नहीं — रोज़ अभ्यास से Score बढ़ेगा। कल फिर कोशिश करें।'];
 function answer(btn,qi,oi){
   if(done[qi])return;done[qi]=true;
+  if(Object.keys(done).length===1)gaEvent("quiz_start");
   var opts=document.querySelectorAll('#q'+qi+' .opts button');
   opts[ANSWERS[qi]].classList.add('correct');
   if(oi===ANSWERS[qi]){score++;}else{btn.classList.add('wrong');}
@@ -221,6 +235,9 @@ function answer(btn,qi,oi){
     var s=document.getElementById('score');s.style.display='block';
     document.getElementById('scoreText').textContent=score+' / '+total;
     document.getElementById('scoreMsg').textContent=score===total?MSG[0]:(score>=total/2?MSG[1]:MSG[2]);
+    gaEvent("quiz_complete");
+    var wa=document.getElementById('waFunnel');
+    if(wa){var t=decodeURIComponent(wa.href.split('?text=')[1]||'');wa.href='https://wa.me/918959483233?text='+encodeURIComponent(t+' Score: '+score+'/'+total);}
     s.scrollIntoView({behavior:'smooth'});
   }
 }

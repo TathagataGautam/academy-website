@@ -94,6 +94,11 @@ th{background:var(--green-soft);font-family:"Baloo 2",sans-serif}
 .opts button.correct .bi-opt,.opts button.wrong .bi-opt{color:inherit;opacity:.85}
 .score{display:none;margin-top:24px;background:var(--green-deep);color:#fff;border-radius:var(--radius);padding:24px;text-align:center}
 .score .big{font-family:"Baloo 2",sans-serif;font-size:40px;font-weight:800;color:#ffd98a}
+.score .funnel{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.25)}
+.score .funnel h3{color:#ffd98a;font-size:19px;margin:0 0 6px}
+.score .funnel p{margin:4px 0;font-size:15.5px;line-height:1.55;color:#eef4ec}
+.score .funnel .btn{margin:8px 4px 0}
+.btn-gold{background:#ffd98a;color:#14351e}
 footer{background:var(--green-deep);color:#d8e6d0;padding:34px 0 28px;margin-top:10px}
 footer b{font-family:"Baloo 2",sans-serif;font-size:19px;color:#fff}
 footer p{margin:4px 0 0;font-size:15px}
@@ -191,7 +196,8 @@ html[data-theme="dark"] body.tf footer{color:#a9bda9}
 <h3>इंद्रावती Tiger Reserve के बारे में कौन-सा युग्म सही है?<span class="bi-2">Which pair about Indravati Tiger Reserve is correct?</span></h3><div class="opts"><button type="button" onclick="answer(this,4,0)">A. इंद्रावती — कोरबा ज़िला, 1975 <span class="bi-opt">(Indravati — Korba, 1975)</span></button><button type="button" onclick="answer(this,4,1)">B. इंद्रावती — बीजापुर ज़िला, 1983 <span class="bi-opt">(Indravati — Bijapur, 1983)</span></button><button type="button" onclick="answer(this,4,2)">C. इंद्रावती — धमतरी ज़िला, 2000 <span class="bi-opt">(Indravati — Dhamtari, 2000)</span></button><button type="button" onclick="answer(this,4,3)">D. इंद्रावती — सरगुजा ज़िला, 1990 <span class="bi-opt">(Indravati — Surguja, 1990)</span></button></div>
 <div class="explain" id="e4">💡 इंद्रावती Tiger Reserve बीजापुर ज़िले में है और 1983 में घोषित हुआ।<span class="bi-2">Bijapur district, declared 1983.</span></div></div>
 <div class="score" id="score"><div class="big" id="scoreText"></div><p id="scoreMsg"></p>
-<a class="btn btn-wa" href="quiz.html">दूसरा Section खेलें</a></div>
+
+<p><a class="btn btn-wa" href="quiz.html">दूसरा Section खेलें</a></p></div>
 <div class="card" style="margin-top:22px"><h3>🗂️ पुराने Quiz (तारीख़ के अनुसार)</h3><details open style="margin-top:10px"><summary style="cursor:pointer;font-weight:700;color:var(--green-deep)">दिसंबर 2026 (9)</summary><div style="margin-top:8px"><a href="quiz-cgvyapam-2026-12-23.html" style="display:inline-block;padding:5px 12px;margin:3px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:600;font-size:14px;background:var(--surface)">23 दिसंबर</a><a href="quiz-cgvyapam-2026-12-22.html" style="display:inline-block;padding:5px 12px;margin:3px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:600;font-size:14px;background:var(--surface)">22 दिसंबर</a><a href="quiz-cgvyapam-2026-12-21.html" style="display:inline-block;padding:5px 12px;margin:3px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:600;font-size:14px;background:var(--surface)">21 दिसंबर</a><a href="quiz-cgvyapam-2026-12-20.html" style="display:inline-block;padding:5px 12px;margin:3px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:600;font-size:14px;background:var(--surface)">20 दिसंबर</a><a href="quiz-cgvyapam-2026-12-19.html" style="display:inline-block;padding:5px 12px;margin:3px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:600;font-size:14px;background:var(--surface)">19 दिसंबर</a><a href="quiz-cgvyapam-2026-12-18.html" style="display:inline-block;padding:5px 12px;margin:3px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:600;font-size:14px;background:var(--surface)">18 दिसंबर</a><a href="quiz-cgvyapam-2026-12-17.html" style="display:inline-block;padding:5px 12px;margin:3px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:600;font-size:14px;background:var(--surface)">17 दिसंबर</a><a href="quiz-cgvyapam-2026-12-16.html" style="display:inline-block;padding:5px 12px;margin:3px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:600;font-size:14px;background:var(--surface)">16 दिसंबर</a><a href="quiz-cgvyapam-2026-12-15.html" style="display:inline-block;padding:5px 12px;margin:3px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:600;font-size:14px;background:var(--surface)">15 दिसंबर</a></div></details></div>
 </div></section>
 
@@ -220,9 +226,11 @@ Navodaya Online Class · Sainik School Online Coaching · CGPSC Coaching · Tath
 
 <script>
 var ANSWERS=[3,1,0,2,1],done={},score=0,total=5;
+function gaEvent(name,label){try{if(typeof gtag==="function")gtag("event",name,{event_category:"quiz",event_label:label||"cgvyapam",quiz_slug:"cgvyapam"});}catch(e){}}
 var MSG=['शानदार! सभी उत्तर सही। 🎉', 'बहुत बढ़िया! थोड़ा और अभ्यास और पूरा Score आपका।', 'कोई बात नहीं — रोज़ अभ्यास से Score बढ़ेगा। कल फिर कोशिश करें।'];
 function answer(btn,qi,oi){
   if(done[qi])return;done[qi]=true;
+  if(Object.keys(done).length===1)gaEvent("quiz_start");
   var opts=document.querySelectorAll('#q'+qi+' .opts button');
   opts[ANSWERS[qi]].classList.add('correct');
   if(oi===ANSWERS[qi]){score++;}else{btn.classList.add('wrong');}
@@ -231,6 +239,9 @@ function answer(btn,qi,oi){
     var s=document.getElementById('score');s.style.display='block';
     document.getElementById('scoreText').textContent=score+' / '+total;
     document.getElementById('scoreMsg').textContent=score===total?MSG[0]:(score>=total/2?MSG[1]:MSG[2]);
+    gaEvent("quiz_complete");
+    var wa=document.getElementById('waFunnel');
+    if(wa){var t=decodeURIComponent(wa.href.split('?text=')[1]||'');wa.href='https://wa.me/918959483233?text='+encodeURIComponent(t+' Score: '+score+'/'+total);}
     s.scrollIntoView({behavior:'smooth'});
   }
 }

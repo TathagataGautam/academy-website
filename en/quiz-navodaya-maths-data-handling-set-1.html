@@ -94,6 +94,11 @@ th{background:var(--green-soft);font-family:"Baloo 2",sans-serif}
 .opts button.correct .bi-opt,.opts button.wrong .bi-opt{color:inherit;opacity:.85}
 .score{display:none;margin-top:24px;background:var(--green-deep);color:#fff;border-radius:var(--radius);padding:24px;text-align:center}
 .score .big{font-family:"Baloo 2",sans-serif;font-size:40px;font-weight:800;color:#ffd98a}
+.score .funnel{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.25)}
+.score .funnel h3{color:#ffd98a;font-size:19px;margin:0 0 6px}
+.score .funnel p{margin:4px 0;font-size:15.5px;line-height:1.55;color:#eef4ec}
+.score .funnel .btn{margin:8px 4px 0}
+.btn-gold{background:#ffd98a;color:#14351e}
 footer{background:var(--green-deep);color:#d8e6d0;padding:34px 0 28px;margin-top:10px}
 footer b{font-family:"Baloo 2",sans-serif;font-size:19px;color:#fff}
 footer p{margin:4px 0 0;font-size:15px}
@@ -201,7 +206,14 @@ html[data-theme="dark"] body.tf footer{color:#a9bda9}
 <h3>तालिका के अनुसार एक कक्षा में लड़के 26 और लड़कियाँ 24 हैं। कक्षा में कुल कितने विद्यार्थी हैं?<br>According to a table, a class has 26 boys and 24 girls. How many students are there in the class in total?<img class="qimg" src="../images/quiz/data-set1-q10.png" alt="Data Handling chart (आँकड़ों का आलेख) — Set 1 Question 10" loading="lazy"></h3><div class="opts"><button type="button" onclick="answer(this,9,0)">A. 50</button><button type="button" onclick="answer(this,9,1)">B. 52</button><button type="button" onclick="answer(this,9,2)">C. 2</button><button type="button" onclick="answer(this,9,3)">D. 48</button></div>
 <div class="explain" id="e9">💡 कुल विद्यार्थी = 26 + 24 = 50।<span class="bi-2">Total students = 26 + 24 = 50.</span></div></div>
 <div class="score" id="score"><div class="big" id="scoreText"></div><p id="scoreMsg"></p>
-<a class="btn btn-wa" href="quiz.html">Play another section</a></div>
+<div class="funnel">
+<h3>Navodaya Online Class — 6th Entrance 2028 | JNVST Online Coaching</h3>
+<p>Class 4 children prepare for Navodaya + Sainik; Class 5 children prepare only for AISSEE (Sainik School).</p>
+<p>Live Online Class 4:00–6:00 PM with Recording · Fees ₹5,020 for the full year (50% off ₹10,020)</p>
+<a class="btn btn-gold" href="navodaya.html" onclick="gaEvent('batch_info_click','navodaya')">See 2028 Batch Details</a>
+<a class="btn btn-wa" id="waFunnel" href="https://wa.me/918959483233?text=Hello%2C%20my%20child%20took%20the%20free%20Navodaya%20test.%20Please%20share%20details%20of%20the%202028%20batch." target="_blank" rel="noopener" onclick="gaEvent('whatsapp_click','navodaya_quiz')">Ask on WhatsApp</a>
+</div>
+<p><a class="btn btn-wa" href="quiz.html">Play another section</a></p></div>
 
 </div></section>
 
@@ -220,9 +232,11 @@ Navodaya Online Class · Sainik School Online Coaching · CGPSC Coaching · Tath
 
 <script>
 var ANSWERS=[2,0,1,3,0,2,1,3,2,0],done={},score=0,total=10;
+function gaEvent(name,label){try{if(typeof gtag==="function")gtag("event",name,{event_category:"quiz",event_label:label||"navodaya-maths-data-handling-set-1",quiz_slug:"navodaya-maths-data-handling-set-1"});}catch(e){}}
 var MSG=['Excellent! All answers correct. 🎉', 'Very good! A little more practice and the full score is yours.', 'No problem — daily practice raises the score. Try again tomorrow.'];
 function answer(btn,qi,oi){
   if(done[qi])return;done[qi]=true;
+  if(Object.keys(done).length===1)gaEvent("quiz_start");
   var opts=document.querySelectorAll('#q'+qi+' .opts button');
   opts[ANSWERS[qi]].classList.add('correct');
   if(oi===ANSWERS[qi]){score++;}else{btn.classList.add('wrong');}
@@ -231,6 +245,9 @@ function answer(btn,qi,oi){
     var s=document.getElementById('score');s.style.display='block';
     document.getElementById('scoreText').textContent=score+' / '+total;
     document.getElementById('scoreMsg').textContent=score===total?MSG[0]:(score>=total/2?MSG[1]:MSG[2]);
+    gaEvent("quiz_complete");
+    var wa=document.getElementById('waFunnel');
+    if(wa){var t=decodeURIComponent(wa.href.split('?text=')[1]||'');wa.href='https://wa.me/918959483233?text='+encodeURIComponent(t+' Score: '+score+'/'+total);}
     s.scrollIntoView({behavior:'smooth'});
   }
 }
