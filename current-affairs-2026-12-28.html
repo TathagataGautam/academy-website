@@ -223,6 +223,14 @@ footer{background:radial-gradient(500px 240px at 90% -40px,rgba(201,138,27,.30),
 @media(prefers-reduced-motion:reduce){.cal-panel.cal-in{animation:none}.cal-cell.on:active,.cal-arrow:active{transform:none}}
 @media(max-width:380px){.cal{padding:12px 10px 10px}.cal-grid{gap:4px}.cal-cell{min-height:42px;font-size:14.5px;border-radius:10px}.cal-title{font-size:17px}}
 </style>
+<style id="cal-toggle-css">
+.cal[hidden]{display:none}
+.cal-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;max-width:440px;min-height:50px;margin-top:10px;padding:10px 16px;font:inherit;font-size:16px;font-weight:800;color:#ffd98a;background:linear-gradient(135deg,#1e274d 0%,#141a35 90%);border:1.5px solid #c98a1b;border-radius:14px;cursor:pointer;box-shadow:0 6px 18px rgba(15,20,42,.25)}
+.cal-toggle:active{transform:scale(.98)}
+.cal-toggle:focus-visible{outline:3px solid #c98a1b;outline-offset:2px}
+.cal-chev{flex:none;font-size:19px;line-height:1;transition:transform .2s ease}
+.cal-toggle.open .cal-chev{transform:rotate(180deg)}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="wrap topbar-in">
@@ -252,7 +260,8 @@ footer{background:radial-gradient(500px 240px at 90% -40px,rgba(201,138,27,.30),
 <div class="card" style="margin-top:22px"><h3>🎬 साप्ताहिक करेंट अफेयर्स Video — 14–20 दिसंबर 2026</h3>
 <div style="position:relative;padding-top:56.25%;margin-top:12px;border-radius:12px;overflow:hidden;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/n8cg50LZ8zA" title="Weekly Current Affairs 14–20 दिसंबर 2026" loading="lazy" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
 <p style="margin-top:10px"><a class="btn btn-ghost" href="https://www.youtube.com/playlist?list=PLB5mjm7Z0iRk" target="_blank" rel="noopener">YouTube पर पूरी Playlist</a></p></div>
-<div class="card" style="margin-top:22px"><h3>🗂️ पुराने Current Affairs</h3><div class="cal" data-cal="current-affairs-90">
+<div class="card" style="margin-top:22px"><h3>🗂️ पुराने Current Affairs</h3><button type="button" class="cal-toggle" aria-expanded="false" aria-controls="cal-current-affairs-90" onclick="calToggle(this)"><span>📅 पुरानी तारीख़ चुनिए</span><span class="cal-chev" aria-hidden="true">▾</span></button>
+<div class="cal" id="cal-current-affairs-90" data-cal="current-affairs-90" hidden>
 <div class="cal-head">
 <button type="button" class="cal-arrow" aria-label="पिछला महीना" onclick="calNav(this,-1)">‹</button>
 <div class="cal-title"><span class="cal-month">जनवरी 2027</span> <span class="cal-count">1</span></div>
@@ -280,5 +289,6 @@ Navodaya Online Class · Sainik School Online Coaching · CGPSC Coaching · Tath
 
 <script>/*tab-drag-fix*/(function(){var bar=document.querySelector(".tabbar .wrap");if(!bar)return;bar.style.scrollBehavior="auto";try{var saved=sessionStorage.getItem("tathagata-tabbar-scroll");if(saved!==null){bar.scrollLeft=parseInt(saved,10)||0;}else{var act=bar.querySelector("a.active");if(act&&act.offsetLeft+act.offsetWidth>bar.clientWidth){bar.scrollLeft=Math.max(0,act.offsetLeft-16);}}}catch(e){}var down=false,moved=false,stopTap=false,sx=0,sy=0,sl=bar.scrollLeft,lastScroll=0,upAt=0;function hold(){bar.scrollLeft=sl;}bar.addEventListener("scroll",function(){lastScroll=Date.now();if(down&&Math.abs(bar.scrollLeft-sl)>4)moved=true;},{passive:true});bar.addEventListener("pointerdown",function(e){down=true;moved=false;sx=e.clientX;sy=e.clientY;sl=bar.scrollLeft;stopTap=(Date.now()-lastScroll<150);},{passive:true});bar.addEventListener("pointermove",function(e){if(!down)return;if(Math.abs(e.clientX-sx)>8||Math.abs(e.clientY-sy)>12)moved=true;},{passive:true});function up(){down=false;upAt=Date.now();}bar.addEventListener("pointerup",up,{passive:true});bar.addEventListener("pointercancel",up,{passive:true});bar.addEventListener("focusin",function(){if(!moved&&(down||Date.now()-upAt<600)){hold();requestAnimationFrame(hold);setTimeout(hold,60);}});bar.addEventListener("click",function(e){if((moved||stopTap)&&Date.now()-upAt<600){e.preventDefault();e.stopPropagation();moved=false;stopTap=false;return;}if(Date.now()-upAt<600){hold();requestAnimationFrame(hold);}try{sessionStorage.setItem("tathagata-tabbar-scroll",String(sl));}catch(err){}},true);})();</script>
 <script>(function(){var b=document.querySelector(".theme-btn");if(!b)return;function label(){var d=document.documentElement.getAttribute("data-theme")==="dark";b.setAttribute("aria-label",d?"Light Mode करें":"Dark Mode करें");b.setAttribute("aria-pressed",d?"true":"false");}label();b.addEventListener("click",function(){var d=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",d);try{localStorage.setItem("tathagata-theme",d);}catch(e){}label();});})();</script>
+<script>window.calToggle=window.calToggle||function(btn){var cal=btn.nextElementSibling;if(!cal)return;var open=cal.hidden;cal.hidden=!open;btn.setAttribute('aria-expanded',open?'true':'false');btn.classList.toggle('open',open)};</script>
 </body>
 </html>
