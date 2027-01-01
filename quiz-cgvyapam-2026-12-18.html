@@ -105,6 +105,21 @@ footer a{color:#ffd98a;font-weight:700;text-decoration:none}
 html[data-theme="dark"] .lang-btn{color:#d4dcec}
 .topbar-in .theme-btn{margin-left:0}
 @media(max-width:640px){.topbar-in{gap:5px}.brand{gap:6px;min-width:0}.brand .logo-img,.brand img{width:32px;height:32px}.brand b{font-size:13px}.brand small{display:none}.lang-btn{font-size:12px;padding:5px 8px;min-height:34px}.theme-btn{width:34px;height:34px;font-size:15px}.call-btn{font-size:12px;padding:6px 8px;min-height:34px;gap:4px}}
+/*date-archive-1jan: month sliding + date select, compact mobile*/
+.date-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:10px}
+.date-pick{display:flex;flex-direction:column;gap:3px;font-weight:700;font-size:13.5px;color:var(--muted)}
+.date-pick input,.date-select{font:inherit;font-size:15px;font-weight:600;color:var(--ink);background:var(--surface);border:2px solid var(--gold);border-radius:12px;padding:8px 10px;min-height:44px;max-width:100%}
+.date-select{flex:1 1 160px}
+.date-go{margin-top:0!important;min-height:44px}
+.date-msg{margin:6px 0 0;font-size:14px;font-weight:700;color:var(--maroon)}
+.date-msg:empty{display:none}
+.date-month{margin-top:8px;border:1px solid var(--line);border-radius:14px;padding:8px 12px;background:var(--surface)}
+.date-month summary{cursor:pointer;font-weight:800;color:var(--green-deep);min-height:36px;display:flex;align-items:center;gap:8px}
+html[data-theme="dark"] .date-month summary{color:#e2e8f2}
+.date-count{background:linear-gradient(135deg,var(--green),var(--green-deep));color:#ffd98a;border-radius:999px;padding:1px 10px;font-size:12.5px}
+.date-slide{display:flex;gap:7px;overflow-x:auto;padding:8px 2px 6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.date-chip{flex:none;scroll-snap-align:start;padding:7px 13px;border:1.5px solid var(--gold);border-radius:999px;text-decoration:none;font-weight:700;font-size:14px;background:var(--bg);white-space:nowrap}
+.date-chip.latest{background:linear-gradient(135deg,var(--green),var(--green-deep));color:#ffd98a}
 </style>
 <style>
 /* Dark / Light mode toggle */
@@ -194,7 +209,19 @@ footer{background:radial-gradient(500px 240px at 90% -40px,rgba(201,138,27,.30),
 <div class="explain" id="e4">💡 धुरवा डेरा बस्तर ज़िले के धुड़मारास ग्राम (कांगेर घाटी क्षेत्र) में है।<span class="bi-2">Dhurwa Dera is in Dhudmaras village (Kanger Valley region) of Bastar district.</span></div></div>
 <div class="score" id="score"><div class="big" id="scoreText"></div><p id="scoreMsg"></p>
 <a class="btn btn-wa" href="quiz.html">दूसरा Section खेलें</a></div>
-<div class="card" style="margin-top:22px"><h3>🗂️ पुराने Quiz (तारीख़ के अनुसार)</h3><ul><li><a href="quiz-cgvyapam-2026-12-18.html">18 दिसंबर 2026</a></li><li><a href="quiz-cgvyapam-2026-12-17.html">17 दिसंबर 2026</a></li><li><a href="quiz-cgvyapam-2026-12-16.html">16 दिसंबर 2026</a></li><li><a href="quiz-cgvyapam-2026-12-15.html">15 दिसंबर 2026</a></li></ul></div>
+<div class="card" style="margin-top:22px"><h3>🗂️ पुराने Quiz (तारीख़ के अनुसार)</h3><div class="date-tools">
+<label class="date-pick"><span>📅 तारीख़ चुनिए</span>
+<input type="date" id="dp-quiz-cgvyapam" min="2026-12-15" max="2026-12-31" value="2026-12-31"></label>
+<button type="button" class="btn btn-maroon date-go" id="dg-quiz-cgvyapam">खोलें</button>
+<select class="date-select" id="ds-quiz-cgvyapam" aria-label="तारीख़ चुनिए">
+<option value="">तारीख़ चुनिए…</option><optgroup label="दिसंबर 2026"><option value="2026-12-31">31 दिसंबर 2026</option><option value="2026-12-30">30 दिसंबर 2026</option><option value="2026-12-29">29 दिसंबर 2026</option><option value="2026-12-28">28 दिसंबर 2026</option><option value="2026-12-27">27 दिसंबर 2026</option><option value="2026-12-26">26 दिसंबर 2026</option><option value="2026-12-25">25 दिसंबर 2026</option><option value="2026-12-24">24 दिसंबर 2026</option><option value="2026-12-23">23 दिसंबर 2026</option><option value="2026-12-22">22 दिसंबर 2026</option><option value="2026-12-21">21 दिसंबर 2026</option><option value="2026-12-20">20 दिसंबर 2026</option><option value="2026-12-19">19 दिसंबर 2026</option><option value="2026-12-18">18 दिसंबर 2026</option><option value="2026-12-17">17 दिसंबर 2026</option><option value="2026-12-16">16 दिसंबर 2026</option><option value="2026-12-15">15 दिसंबर 2026</option></optgroup></select>
+</div><p class="date-msg" id="dm-quiz-cgvyapam" role="status"></p><details class="date-month" open><summary>दिसंबर 2026 <span class="date-count">17</span></summary><div class="date-slide"><a class="date-chip latest" href="quiz-cgvyapam-2026-12-31.html">31 दिसंबर</a><a class="date-chip" href="quiz-cgvyapam-2026-12-30.html">30 दिसंबर</a><a class="date-chip" href="quiz-cgvyapam-2026-12-29.html">29 दिसंबर</a><a class="date-chip" href="quiz-cgvyapam-2026-12-28.html">28 दिसंबर</a><a class="date-chip" href="quiz-cgvyapam-2026-12-27.html">27 दिसंबर</a><a class="date-chip" href="quiz-cgvyapam-2026-12-26.html">26 दिसंबर</a><a class="date-chip" href="quiz-cgvyapam-2026-12-25.html">25 दिसंबर</a><a class="date-chip" href="quiz-cgvyapam-2026-12-24.html">24 दिसंबर</a><a class="date-chip" href="quiz-cgvyapam-2026-12-23.html">23 दिसंबर</a><a class="date-chip" href="quiz-cgvyapam-2026-12-22.html">22 दिसंबर</a><a class="date-chip" href="quiz-cgvyapam-2026-12-21.html">21 दिसंबर</a><a class="date-chip" href="quiz-cgvyapam-2026-12-20.html">20 दिसंबर</a><a class="date-chip" href="quiz-cgvyapam-2026-12-19.html">19 दिसंबर</a><a class="date-chip" href="quiz-cgvyapam-2026-12-18.html">18 दिसंबर</a><a class="date-chip" href="quiz-cgvyapam-2026-12-17.html">17 दिसंबर</a><a class="date-chip" href="quiz-cgvyapam-2026-12-16.html">16 दिसंबर</a><a class="date-chip" href="quiz-cgvyapam-2026-12-15.html">15 दिसंबर</a></div></details>
+<script>(function(){var dates=["2026-12-31","2026-12-30","2026-12-29","2026-12-28","2026-12-27","2026-12-26","2026-12-25","2026-12-24","2026-12-23","2026-12-22","2026-12-21","2026-12-20","2026-12-19","2026-12-18","2026-12-17","2026-12-16","2026-12-15"],prefix="quiz-cgvyapam";
+function go(d){if(dates.indexOf(d)>-1){location.href=prefix+"-"+d+".html";}
+else{document.getElementById("dm-quiz-cgvyapam").textContent="उस तारीख़ का page नहीं है — सूची से चुनिए।";}}
+document.getElementById("dg-quiz-cgvyapam").addEventListener("click",function(){go(document.getElementById("dp-quiz-cgvyapam").value);});
+document.getElementById("ds-quiz-cgvyapam").addEventListener("change",function(){if(this.value)go(this.value);});
+})();</script></div>
 </div></section>
 
 
