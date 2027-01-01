@@ -267,7 +267,7 @@ html[data-theme="dark"] body.tf footer{color:#a9aebd}
 <div class="score" id="score"><div class="big" id="scoreText"></div><p id="scoreMsg"></p>
 
 <p><a class="btn btn-wa" href="quiz.html">Play another section</a></p></div>
-<div class="card" style="margin-top:22px"><h3>🗂️ Past Daily Prayas MCQ (by date)</h3><div class="cal" data-cal="quiz-cg-prayas-daily-47">
+<div class="card" style="margin-top:22px"><h3>🗂️ Past Daily Prayas MCQ (by date)</h3><div class="cal" data-cal="quiz-cg-prayas-daily-56">
 <div class="cal-head">
 <button type="button" class="cal-arrow" aria-label="Previous month" onclick="calNav(this,-1)">‹</button>
 <div class="cal-title"><span class="cal-month">January 2027</span> <span class="cal-count">1</span></div>
@@ -277,7 +277,7 @@ html[data-theme="dark"] body.tf footer{color:#a9aebd}
 <div class="cal-legend"><span class="cal-dot"></span>✦ Glowing dates are available — tap one · <span class="cal-latest-key"></span>Latest</div>
 </div>
 <script>window.calNav=window.calNav||function(btn,dir){var cal=btn.closest('.cal');var p=[].slice.call(cal.querySelectorAll('.cal-panel'));var i=0;p.forEach(function(x,j){if(!x.hidden)i=j});var n=Math.max(0,Math.min(p.length-1,i+dir));if(n===i)return;p[i].hidden=true;p[n].hidden=false;p[n].classList.remove('cal-in');void p[n].offsetWidth;p[n].classList.add('cal-in');cal.querySelector('.cal-month').textContent=p[n].dataset.label;cal.querySelector('.cal-count').textContent=p[n].dataset.count;var a=cal.querySelectorAll('.cal-arrow');a[0].disabled=(n===0);a[1].disabled=(n===p.length-1)};
-(function(){var cal=document.querySelector('[data-cal="quiz-cg-prayas-daily-47"]');if(!cal||cal.dataset.swipe)return;cal.dataset.swipe=1;var x0=null;cal.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});cal.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)<45)return;var b=cal.querySelectorAll('.cal-arrow');calNav(dx<0?b[1]:b[0],dx<0?1:-1)},{passive:true})})();</script></div>
+(function(){var cal=document.querySelector('[data-cal="quiz-cg-prayas-daily-56"]');if(!cal||cal.dataset.swipe)return;cal.dataset.swipe=1;var x0=null;cal.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});cal.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)<45)return;var b=cal.querySelectorAll('.cal-arrow');calNav(dx<0?b[1]:b[0],dx<0?1:-1)},{passive:true})})();</script></div>
 </div></section>
 
 
