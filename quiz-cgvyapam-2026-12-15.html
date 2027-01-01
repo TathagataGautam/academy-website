@@ -16,7 +16,7 @@
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 <style>
-:root{--bg:#fbfcf8;--surface:#fff;--ink:#1d202a;--muted:#555864;--green:#1e274d;--green-deep:#141a35;--green-soft:#e4e8f0;--maroon:#7c1d23;--maroon-soft:#f7e8e6;--gold:#c98a1b;--line:#d8dde5;--wa:#1f35aa;--shadow:0 10px 30px rgba(20,53,30,.10);--radius:18px}
+:root{--bg:#fbfcf8;--surface:#fff;--ink:#1d202a;--muted:#555864;--green:#1e274d;--green-deep:#141a35;--green-soft:#e4e8f0;--maroon:#7c1d23;--maroon-soft:#f7e8e6;--gold:#c98a1b;--line:#d8dde5;--wa:#128c7e;--shadow:0 10px 30px rgba(20,53,30,.10);--radius:18px}
 @media (prefers-color-scheme:dark){:root{--bg:#0e1017;--surface:#161924;--ink:#edf1f8;--muted:#a9aebd;--green:#2c386b;--green-deep:#0f142a;--green-soft:#1b1f33;--maroon:#c65b61;--maroon-soft:#33201f;--gold:#e0a83e;--line:#2a2e3d;--shadow:0 10px 30px rgba(0,0,0,.35)}}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind",system-ui,sans-serif;font-size:17px;line-height:1.65;padding-bottom:calc(54px + env(safe-area-inset-bottom,0px))}
@@ -110,8 +110,8 @@ html[data-theme="dark"] .date-month summary{color:#e2e8f2}
 </style>
 <style>
 /* Dark / Light mode toggle */
-html[data-theme="light"]{color-scheme:light;--bg:#fbfcf8;--surface:#ffffff;--ink:#1d202a;--muted:#555864;--green:#1e274d;--green-deep:#141a35;--green-soft:#e4e8f0;--maroon:#7c1d23;--maroon-soft:#f7e8e6;--gold:#c98a1b;--line:#d8dde5;--wa:#1f35aa;--shadow:0 10px 30px rgba(20,53,30,.10)}
-html[data-theme="dark"]{color-scheme:dark;--bg:#0e1017;--surface:#161924;--ink:#edf1f8;--muted:#a9aebd;--green:#2c386b;--green-deep:#0f142a;--green-soft:#1b1f33;--maroon:#c65b61;--maroon-soft:#33201f;--gold:#e0a83e;--line:#2a2e3d;--wa:#1f35aa;--shadow:0 10px 30px rgba(0,0,0,.35)}
+html[data-theme="light"]{color-scheme:light;--bg:#fbfcf8;--surface:#ffffff;--ink:#1d202a;--muted:#555864;--green:#1e274d;--green-deep:#141a35;--green-soft:#e4e8f0;--maroon:#7c1d23;--maroon-soft:#f7e8e6;--gold:#c98a1b;--line:#d8dde5;--wa:#128c7e;--shadow:0 10px 30px rgba(20,53,30,.10)}
+html[data-theme="dark"]{color-scheme:dark;--bg:#0e1017;--surface:#161924;--ink:#edf1f8;--muted:#a9aebd;--green:#2c386b;--green-deep:#0f142a;--green-soft:#1b1f33;--maroon:#c65b61;--maroon-soft:#33201f;--gold:#e0a83e;--line:#2a2e3d;--wa:#128c7e;--shadow:0 10px 30px rgba(0,0,0,.35)}
 body{transition:background-color .25s ease,color .25s ease}
 .theme-btn{margin-left:auto;flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-size:19px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
 .theme-btn:hover{border-color:var(--green)}
@@ -167,7 +167,7 @@ h2{position:relative;padding-bottom:8px}
 h2::after{content:"";position:absolute;left:0;bottom:0;width:64px;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--gold),#ffd98a)}
 .card,.qcard{background:linear-gradient(165deg,var(--surface) 55%,var(--green-soft) 160%);border-top:3px solid var(--gold)}
 .btn-maroon,.call-btn,.date-badge,.setlist .chev{background:linear-gradient(135deg,var(--green) 0%,var(--green-deep) 90%);color:#ffd98a}
-
+.btn-wa{background:linear-gradient(135deg,#25d366,#128c7e)}
 th{background:linear-gradient(135deg,var(--green),var(--green-deep));color:#ffd98a}
 .fact,.explain{background:linear-gradient(135deg,var(--green-soft),#f3e5c3)}
 html[data-theme="dark"] .fact,html[data-theme="dark"] .explain{background:linear-gradient(135deg,var(--green-soft),#2b2a1c)}
@@ -227,7 +227,7 @@ footer{background:radial-gradient(500px 240px at 90% -40px,rgba(201,138,27,.30),
 }
 @media(max-width:380px){.lrow .btn{min-width:52px;padding:0 9px}.lrow-label{font-size:14px}}
 </style>
-</head>
+<style>/*wa-green-1jan: homepage jaisa hara WhatsApp button sab jagah*/.btn-wa[href*="wa.me"],.sticky-cta .w,.course-btn[href*="wa.me"]{background:linear-gradient(135deg,#25d366,#128c7e)!important;color:#fff!important;border-radius:999px}.btn-wa[href*="wa.me"],.course-btn[href*="wa.me"]{display:inline-flex;align-items:center;justify-content:center;gap:8px}.sticky-cta .w{display:flex;align-items:center;justify-content:center;gap:8px}.btn-wa[href*="wa.me"]::before,.sticky-cta .w::before,.course-btn[href*="wa.me"]::before{content:"";width:19px;height:19px;flex:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%23fff%22%3E%3Cpath%20d%3D%22M12%202a10%2010%200%200%200-8.6%2015.1L2%2022l5-1.3A10%2010%200%201%200%2012%202zm5.4%2014.1c-.2.6-1.3%201.2-1.8%201.2-.5.1-1%20.2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2%201-2.3c.2-.3.5-.3.7-.3h.5c.2%200%20.4%200%20.6.5l.9%202.1c.1.2.1.4%200%20.6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8%201.4%201.8%202.2%201.2%201.1%202.3%201.5%202.6%201.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1%201c.3.2.5.3.6.4%200%20.1%200%20.7-.2%201.2z%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}.btn-wa[href*="wa.me"]:has(>svg)::before,.sticky-cta .w:has(>svg)::before,.course-btn[href*="wa.me"]:has(>svg)::before{display:none}.btn-wa svg,.sticky-cta .w svg{width:19px;height:19px;flex:none}.btn-wa:not([href*="wa.me"]){background:linear-gradient(135deg,var(--green),var(--green-deep));color:#ffd98a}</style></head>
 <body>
 <header class="topbar"><div class="wrap topbar-in">
 <a class="brand" href="index.html"><img class="logo-img" src="images/logo.png" alt="तथागत PSC Academy logo" width="44" height="44"><span><b>तथागत PSC Academy</b><small>Ramanujganj, Balrampur</small></span></a>
